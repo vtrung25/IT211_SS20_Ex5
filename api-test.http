@@ -1,0 +1,49 @@
+### 1. ĐĂNG NHẬP
+POST http://localhost:8080/api/concert/auth/login
+Content-Type: application/json
+
+{
+  "email": "fan@blackpink.com",
+  "password": "123456"
+}
+
+> {%
+    client.global.set("access_token", response.body.accessToken);
+%}
+
+### 2. XEM VÉ KHẢ DỤNG
+GET http://localhost:8080/api/concert/tickets/available
+
+
+### 3. CHỐT ĐƠN VÉ
+POST http://localhost:8080/api/concert/bookings/checkout
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "items": [
+    {
+      "ticketCategoryId": 1,
+      "quantity": 2
+    }
+  ]
+}
+
+### 4. ĐĂNG XUẤT
+POST http://localhost:8080/api/concert/auth/logout
+Authorization: Bearer {{access_token}}
+
+
+### 5. GỌI LẠI SAU ĐĂNG XUẤT
+POST http://localhost:8080/api/concert/bookings/checkout
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "items": [
+    {
+      "ticketCategoryId": 2,
+      "quantity": 1
+    }
+  ]
+}
